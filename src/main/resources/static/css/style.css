@@ -1,0 +1,307 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+
+/* ---------- Design tokens: change a colour here and it changes everywhere ---------- */
+:root {
+    --ink: #14211C;
+    --muted: #56685F;
+    --paper: #F1F5F2;
+    --surface: #FFFFFF;
+    --line: #D8E2DC;
+    --track: #E2EAE5;
+    --brand: #0F7A5A;          /* main green: buttons, links, the active tab */
+    --brand-deep: #0B4D3B;     /* dark green: sidebar and the front-page hero */
+    --accent: #E8A317;         /* marigold: "this loan" in the budget bar, the avatar */
+    --ok: #1B7A4E;
+    --ok-bg: #DFF2E7;
+    --warn-ink: #7A5200;
+    --warn-bg: #FCEFC7;
+    --bad: #B3372D;
+    --bad-bg: #FBE4E1;
+
+    --bs-body-font-family: "IBM Plex Sans", system-ui, sans-serif;
+    --bs-body-color: var(--ink);
+    --bs-border-color: var(--line);
+}
+
+/* Everything is sized in rem, so this one number scales the whole app */
+html { font-size: 18px; }
+body { background: var(--paper); line-height: 1.55; }
+
+h1, h2, h3, h4, h5, h6, .modal-title, .brand {
+    font-family: "Bricolage Grotesque", "IBM Plex Sans", sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+table, .facts, .budget, .spec-value { font-variant-numeric: tabular-nums; }
+
+/* ---------- App layout: sidebar + content ---------- */
+.app-shell { min-height: 100vh; display: grid; grid-template-columns: 15rem minmax(0, 1fr); }
+
+.sidebar {
+    background: var(--brand-deep); color: #fff;
+    padding: 1.5rem 1rem; display: flex; flex-direction: column;
+    position: sticky; top: 0; height: 100vh;
+}
+.sidebar .brand { font-size: 1.3rem; font-weight: 700; margin: .25rem .75rem 2rem; }
+
+.side-nav { gap: .25rem; }
+.side-nav .nav-link {
+    color: #CFE5DB; text-align: left; border: 0; background: none;
+    border-radius: 10px; padding: .7rem .9rem; font-weight: 500;
+}
+.side-nav .nav-link:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.side-nav .nav-link.active { background: rgba(255, 255, 255, .16); color: #fff; }
+
+.side-user { margin-top: auto; border-top: 1px solid rgba(255, 255, 255, .18); padding-top: 1rem; }
+.side-user #welcome { font-size: .95rem; color: #CFE5DB; word-break: break-word; }
+
+.app-main { padding: 2.25rem 2.5rem 3rem; }
+/* The content fills the space next to the sidebar, like a real dashboard.
+   The cap only matters on very large monitors, where lines would get too long to read. */
+.app-content { max-width: 2000px; }
+
+/* A heading and one line of help at the top of every section */
+.pane-title { font-size: 1.8rem; margin: 0; }
+.pane-sub { color: var(--muted); margin: .25rem 0 1.5rem; }
+
+/* The white sections */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem; }
+.panel-flush { padding: 0; overflow: hidden; }
+
+/* Small screens: the sidebar becomes a strip at the top */
+@media (max-width: 991px) {
+    .app-shell { grid-template-columns: 1fr; }
+    .sidebar {
+        position: static; height: auto; flex-direction: row; flex-wrap: wrap;
+        align-items: center; gap: .5rem 1rem; padding: .75rem 1rem;
+    }
+    .sidebar .brand { margin: 0 .5rem 0 0; }
+    .side-nav { flex-direction: row !important; flex-wrap: wrap; flex: 1 1 auto; }
+    .side-user { margin-top: 0; border-top: 0; padding-top: 0; display: flex; align-items: center; gap: .75rem; }
+    .app-main { padding: 1.25rem 1rem 2rem; }
+}
+
+/* ---------- Avatar: round badge with the first letter of the name ---------- */
+.side-profile { display: flex; align-items: center; gap: .75rem; }
+.avatar {
+    flex: none;                              /* never let the circle get squashed */
+    width: 2.4rem; height: 2.4rem; border-radius: 50%;
+    background: var(--accent); color: var(--brand-deep);
+    display: grid; place-items: center;      /* centres the letter both ways */
+    font-family: "Bricolage Grotesque", "IBM Plex Sans", sans-serif; font-weight: 700;
+}
+
+/* ---------- Buttons ---------- */
+.btn { border-radius: 10px; font-weight: 500; padding: .6rem 1.1rem; }
+.btn-sm { padding: .4rem .8rem; font-size: .9rem; }
+.btn-primary {
+    --bs-btn-bg: var(--brand); --bs-btn-border-color: var(--brand);
+    --bs-btn-hover-bg: var(--brand-deep); --bs-btn-hover-border-color: var(--brand-deep);
+    --bs-btn-active-bg: var(--brand-deep); --bs-btn-active-border-color: var(--brand-deep);
+    --bs-btn-disabled-bg: var(--brand); --bs-btn-disabled-border-color: var(--brand);
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--brand); --bs-btn-border-color: var(--brand);
+    --bs-btn-hover-bg: var(--brand); --bs-btn-hover-border-color: var(--brand);
+    --bs-btn-active-bg: var(--brand); --bs-btn-active-border-color: var(--brand);
+    --bs-btn-disabled-color: var(--brand); --bs-btn-disabled-border-color: var(--brand);
+}
+.btn-success {
+    --bs-btn-bg: var(--ok); --bs-btn-border-color: var(--ok);
+    --bs-btn-hover-bg: #14603D; --bs-btn-hover-border-color: #14603D;
+    --bs-btn-active-bg: #14603D; --bs-btn-active-border-color: #14603D;
+    --bs-btn-disabled-bg: var(--ok); --bs-btn-disabled-border-color: var(--ok);
+}
+.btn-danger {
+    --bs-btn-bg: var(--bad); --bs-btn-border-color: var(--bad);
+    --bs-btn-hover-bg: #962B22; --bs-btn-hover-border-color: #962B22;
+    --bs-btn-active-bg: #962B22; --bs-btn-active-border-color: #962B22;
+}
+.btn-outline-danger {
+    --bs-btn-color: var(--bad); --bs-btn-border-color: var(--bad);
+    --bs-btn-hover-bg: var(--bad); --bs-btn-hover-border-color: var(--bad);
+    --bs-btn-active-bg: var(--bad); --bs-btn-active-border-color: var(--bad);
+}
+
+/* ---------- Forms ---------- */
+.form-label { font-weight: 500; font-size: .95rem; margin-bottom: .35rem; }
+.form-control, .form-select {
+    background-color: #fff; border-color: #C5D1CA; border-radius: 10px; padding: .65rem .85rem;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 .22rem rgba(15, 122, 90, .2);
+}
+.form-text { color: var(--muted); }
+
+.modal-content { background: var(--surface); border-radius: 14px; border-color: var(--line); }
+
+/* ---------- Messages ---------- */
+.alert { border-radius: 10px; }
+.alert-danger  { --bs-alert-bg: var(--bad-bg); --bs-alert-color: #7D1F18; --bs-alert-border-color: #F0BDB7; }
+.alert-success { --bs-alert-bg: var(--ok-bg);  --bs-alert-color: #14543A; --bs-alert-border-color: #B5DEC8; }
+.alert-info    { --bs-alert-bg: #E3F1EA; --bs-alert-color: var(--brand-deep); --bs-alert-border-color: #BFDDCF; }
+
+/* ---------- Tables ---------- */
+.table { --bs-table-bg: transparent; margin-bottom: 0; }
+.table > thead th {
+    background: #F6F9F7; color: var(--muted); font-weight: 600; font-size: .9rem;
+    border-bottom: 1px solid var(--line); white-space: nowrap; padding: .85rem 1rem;
+}
+.table > tbody td { border-color: var(--line); padding: .9rem 1rem; }
+.table > tbody tr:last-child td { border-bottom: 0; }
+
+/* ---------- Summary cards above the applications table ---------- */
+.stat {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 1rem 1.25rem; display: flex; flex-direction: column;
+}
+.stat-label { color: var(--muted); font-size: .95rem; }
+.stat-value {
+    font-family: "Bricolage Grotesque", "IBM Plex Sans", sans-serif;
+    font-size: 2rem; font-weight: 600; line-height: 1.2;
+}
+.stat-pending .stat-value  { color: var(--warn-ink); }   /* same colours as the status pills */
+.stat-approved .stat-value { color: var(--ok); }
+
+/* ---------- Status pills (class names come from STATUS_CLASS in api.js) ---------- */
+.badge { border-radius: 999px; font-weight: 600; font-size: .85rem; padding: .4em .85em; }
+.badge.status-pending  { background: var(--warn-bg); color: var(--warn-ink); }
+.badge.status-approved { background: var(--ok-bg);   color: var(--ok); }
+.badge.status-rejected { background: var(--bad-bg);  color: var(--bad); }
+
+/* ---------- Product details under the dropdown ---------- */
+.specs { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin-top: .85rem; }
+.spec-label { display: block; font-size: .85rem; color: var(--muted); }
+.spec-value { font-weight: 600; }
+
+/* ---------- Result of an eligibility check ---------- */
+.placeholder-panel {
+    border: 1.5px dashed #BBCBC2; border-radius: 12px; padding: 2.5rem 1.5rem;
+    text-align: center; color: var(--muted);
+}
+.placeholder-panel strong { display: block; color: var(--ink); font-size: 1.1rem; margin-bottom: .35rem; }
+.result {
+    background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--line);
+    border-radius: 12px; padding: 1.5rem 1.75rem 1.25rem;
+}
+.result-ok { border-left-color: var(--ok); }
+.result-no { border-left-color: var(--bad); }
+.result-title { font-size: 1.45rem; margin: 0; }
+.result-ok .result-title { color: var(--ok); }
+.result-no .result-title { color: var(--bad); }
+.facts { display: grid; grid-template-columns: minmax(0, 1fr) auto; margin: 0; }
+.facts dt, .facts dd { margin: 0; padding: .7rem 0; border-top: 1px solid var(--line); }
+.facts dt { font-weight: 400; color: var(--muted); }
+.facts dd { font-weight: 600; text-align: right; padding-left: 1.5rem; }
+.reasons-title { font-size: 1.05rem; margin: 1.25rem 0 .4rem; }
+.reasons { margin: 0 0 .5rem; padding-left: 1.2rem; color: #7D1F18; }
+
+/* ---------- The EMI budget bar ---------- */
+.budget { margin: 2.5rem 0 1rem; }
+.budget-bar { position: relative; }
+.budget-track { display: flex; height: 18px; background: var(--track); border-radius: 9px; overflow: hidden; }
+.budget-seg { display: block; width: 0; height: 100%; transition: width .7s cubic-bezier(.2, .7, .2, 1); }
+.budget-seg.committed { background: var(--brand); }
+.budget-seg.added { background: var(--accent); }
+.budget.over .budget-seg.added { background: var(--bad); }
+.budget-limit { position: absolute; top: -7px; bottom: -7px; width: 2px; margin-left: -1px; background: var(--ink); }
+.budget-limit-label {
+    position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
+    margin-bottom: 2px; font-size: .85rem; font-weight: 600; white-space: nowrap;
+}
+.budget-legend {
+    list-style: none; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem;
+    padding: 0; margin: 1rem 0 .3rem; font-size: .95rem;
+}
+.swatch { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: .5rem; }
+.swatch.committed { background: var(--brand); }
+.swatch.added { background: var(--accent); }
+.budget.over .swatch.added { background: var(--bad); }
+.budget-note { margin: 0; color: var(--muted); font-size: .95rem; }
+@media (prefers-reduced-motion: reduce) { .budget-seg { transition: none; } }
+
+/* ---------- Front page (index.html) ---------- */
+
+/* HERO: dark green band with the top bar, the headline and the login card */
+.hero {
+    position: relative; overflow: hidden; color: #fff;
+    background: var(--brand-deep);
+    padding: 1.5rem clamp(1.25rem, 5vw, 4rem) 4rem;
+}
+/* Two faint circles for depth. Decoration only, so clicks pass through them. */
+.hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+.hero::before { width: 40rem; height: 40rem; right: -14rem; top: -16rem; border: 1.5px solid rgba(255, 255, 255, .1); }
+.hero::after  { width: 24rem; height: 24rem; left: -9rem; bottom: -12rem; background: rgba(255, 255, 255, .04); }
+
+/* Keep the real content above the circles */
+.topbar, .hero-grid { position: relative; z-index: 1; max-width: 72rem; margin: 0 auto; }
+
+.topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 3.5rem; }
+/* The logo text in the top bar: big enough to read as the product name */
+.topbar .brand { font-size: 2.7rem; font-weight: 700; margin: 0; color: #fff; }
+@media (max-width: 575px) { .topbar .brand { font-size: 1.1rem; } }
+.topbar-links { display: flex; align-items: center; gap: 1.5rem; }
+.topbar-links a:not(.btn) { color: #CFE5DB; text-decoration: none; }
+.topbar-links a:not(.btn):hover { color: #fff; }
+
+/* Text on the left, card on the right; one column on small screens */
+.hero-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center; }
+@media (min-width: 992px) { .hero-grid { grid-template-columns: 7fr 5fr; gap: 4rem; } }
+
+.hero-text h1 { font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1.08; font-weight: 700; max-width: 16ch; margin: 0 0 1rem; color: #fff; }
+.hero-lead { color: #D5EBE1; font-size: 1.1rem; max-width: 40ch; margin: 0 0 1rem; }
+
+/* The budget demo reuses the .budget classes, recoloured for the dark background */
+.hero .budget { max-width: 30rem; margin-top: 3rem; }
+.hero .budget-track { background: rgba(255, 255, 255, .2); }
+.hero .budget-seg.committed, .hero .swatch.committed { background: #8FD3B6; }
+.hero .budget-limit { background: #fff; }
+.hero .budget-limit-label { color: #fff; }
+.hero .budget-legend { color: #D5EBE1; }
+.hero .budget-note { color: #BFDDCF; }
+
+/* The white login card */
+.access-card {
+    background: var(--surface); color: var(--ink); border-radius: 16px;
+    padding: 2rem; width: 100%; max-width: 26rem; justify-self: center;
+}
+.auth-heading { font-size: 1.7rem; margin: 0 0 .25rem; }
+.auth-sub { color: var(--muted); margin: 0 0 1.25rem; }
+.access-card .nav-tabs { margin-bottom: 1.25rem; border-bottom: 1px solid var(--line); gap: .25rem; }
+.access-card .nav-tabs .nav-link {
+    border: 0; border-bottom: 2px solid transparent; background: none;
+    color: var(--muted); font-weight: 500; padding: .6rem 1rem; margin-bottom: -1px;
+}
+.access-card .nav-tabs .nav-link:hover { color: var(--ink); }
+.access-card .nav-tabs .nav-link.active { color: var(--brand); border-bottom-color: var(--brand); }
+
+/* Eye button inside the password box */
+.password-field { position: relative; }                    /* the eye is positioned against this box */
+.password-field .form-control { padding-right: 3rem; }     /* typed text never runs under the eye */
+.password-toggle {
+    position: absolute; top: 50%; right: .6rem; transform: translateY(-50%);
+    border: 0; background: none; color: var(--muted); padding: .3rem; line-height: 0;
+}
+.password-toggle:hover { color: var(--brand); }
+.password-toggle svg { width: 1.3rem; height: 1.3rem; }
+.icon-eye-off { display: none; }                           /* slashed eye hidden until the password is visible */
+.password-toggle.is-visible .icon-eye { display: none; }
+.password-toggle.is-visible .icon-eye-off { display: inline; }
+
+/* HOW IT WORKS: light section under the hero */
+/* The hero's content box is 72rem wide, so this section's content box must be 72rem too.
+   The side padding sits outside that width (box-sizing: content-box), so the edges line up. */
+.how { box-sizing: content-box; max-width: 72rem; margin: 0 auto; padding: 4rem clamp(1.25rem, 5vw, 4rem); }
+.section-title { font-size: 2rem; margin: 0; }.section-sub { color: var(--muted); margin: .25rem 0 2rem; }
+.how-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+@media (min-width: 768px) { .how-grid { grid-template-columns: repeat(3, 1fr); } }
+.how-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem; }
+.how-card h3 { font-size: 1.2rem; margin: 1rem 0 .4rem; }
+.how-card p { color: var(--muted); margin: 0; }
+.feature-icon {
+    width: 2.6rem; height: 2.6rem; border-radius: 10px; display: grid; place-items: center;
+    background: var(--ok-bg); color: var(--brand);
+}
+.feature-icon svg { width: 1.4rem; height: 1.4rem; }
+

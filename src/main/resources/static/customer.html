@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Customer | LoanLens</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="app-shell">
+
+    <!-- Left: navigation and the logged-in user -->
+    <aside class="sidebar">
+        <p class="brand">LoanLens</p>
+
+        <nav class="nav flex-column side-nav" aria-label="Sections">
+            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#profile-pane" type="button">My profile</button>
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#loan-pane" type="button">Check &amp; apply</button>
+            <button class="nav-link" id="apps-tab" data-bs-toggle="tab" data-bs-target="#apps-pane" type="button">My applications</button>
+        </nav>
+
+        <div class="side-user">
+            <!-- A round badge with the first letter of the name, next to the welcome text -->
+            <div class="side-profile">
+                <span class="avatar" id="avatar" aria-hidden="true"></span>
+                <div id="welcome"></div>
+            </div>
+            <button class="btn btn-outline-light btn-sm w-100 mt-2" id="logoutBtn">Log out</button>
+        </div>
+    </aside>
+
+    <!-- Right: the content -->
+    <main class="app-main">
+        <div class="app-content">
+
+            <!-- success and error messages appear here -->
+            <div id="message"></div>
+
+            <div class="tab-content">
+
+                <!-- ===== PROFILE ===== -->
+                <div class="tab-pane fade show active" id="profile-pane">
+                    <h1 class="pane-title">Your details</h1>
+                    <p class="pane-sub">We use these to work out your credit score and how much you can afford.</p>
+
+                    <form id="profileForm" class="panel">
+                        <div class="row g-4">
+                            <div class="col-md-6 col-xl-4">
+                                <label class="form-label" for="fullName">Full name</label>
+                                <input class="form-control" id="fullName" required>
+                            </div>
+                            <div class="col-md-6 col-xl-4">
+                                <label class="form-label" for="age">Age</label>
+                                <input class="form-control" id="age" type="number" min="18" max="100" required>
+                            </div>
+                            <div class="col-md-6 col-xl-4">
+                                <label class="form-label" for="employmentType">Employment type</label>
+                                <select class="form-select" id="employmentType">
+                                    <option value="SALARIED">Salaried</option>
+                                    <option value="SELF_EMPLOYED">Self-employed</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 col-xl-4">
+                                <label class="form-label" for="monthlyIncome">Monthly income (₹)</label>
+                                <input class="form-control" id="monthlyIncome" type="number" min="1" step="0.01" required>
+                            </div>
+                            <div class="col-md-6 col-xl-4">
+                                <label class="form-label" for="existingEmi">EMIs you already pay every month (₹)</label>
+                                <input class="form-control" id="existingEmi" type="number" min="0" step="0.01" value="0" required>
+                                <div class="form-text">EMIs from outside this system, like a bike or phone loan. Loans approved here are added automatically.</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary mt-4" type="submit">Save profile</button>
+                    </form>
+                </div>
+
+                <!-- ===== CHECK AND APPLY: the form on the left, the answer on the right ===== -->
+                <div class="tab-pane fade" id="loan-pane">
+                    <h1 class="pane-title">Check a loan</h1>
+                    <p class="pane-sub">Pick a product and an amount to see the answer before you apply.</p>
+
+                    <div class="row g-4">
+                        <div class="col-xl-5">
+                            <form id="loanForm" class="panel">
+                                <div class="mb-3">
+                                    <label class="form-label" for="product">Loan product</label>
+                                    <select class="form-select" id="product"></select>
+                                    <div class="specs" id="productInfo"></div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="amount">Amount you want (₹)</label>
+                                    <input class="form-control" id="amount" type="number" min="1" step="0.01" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label" for="tenure">Repay over (months)</label>
+                                    <input class="form-control" id="tenure" type="number" min="1" step="1" required>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-outline-primary" type="button" id="checkBtn">Check eligibility</button>
+                                    <button class="btn btn-success" type="button" id="applyBtn">Apply</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="col-xl-7">
+                            <div id="result">
+                                <div class="placeholder-panel">
+                                    <strong>Your result will appear here</strong>
+                                    Choose a loan and click Check eligibility to see your credit score, your EMI and how it fits your income.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== MY APPLICATIONS ===== -->
+                <!-- ===== MY APPLICATIONS ===== -->
+                <div class="tab-pane fade" id="apps-pane">
+                    <h1 class="pane-title">Your applications</h1>
+                    <p class="pane-sub">Everything you have applied for, and what the officer decided.</p>
+
+                    <!-- Three small number cards above the table; loadApplications() fills in the numbers -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-4">
+                            <div class="stat"><span class="stat-label">Total</span><span class="stat-value" id="statTotal">0</span></div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="stat stat-pending"><span class="stat-label">Pending</span><span class="stat-value" id="statPending">0</span></div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="stat stat-approved"><span class="stat-label">Approved</span><span class="stat-value" id="statApproved">0</span></div>
+                        </div>
+                    </div>
+
+                    <!-- The table; loadApplications() adds one row per application inside the tbody -->
+                    <div class="panel panel-flush">
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+                                <thead>
+                                <tr>
+                                    <th>ID</th><th>Product</th><th>Amount</th><th>Months</th>
+                                    <th>Status</th><th>Applied</th><th>Officer remarks</th>
+                                </tr>
+                                </thead>
+                                <tbody id="appsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <p class="text-muted mt-3 d-none" id="noApps">You have not applied for a loan yet. Check your eligibility, then apply.</p>
+                </div>
+
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/customer.js"></script>
+</body>
+</html>
