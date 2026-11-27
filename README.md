@@ -40,21 +40,17 @@ MySQL · Maven · Bootstrap 5 (plain HTML/CSS/JS front end)
 
 | Profile | Check eligibility |
 |---|---|
-| ![Profile](docs/images/profile-page.png) | ![Check eligibility](docs/images/loan-check.png) |
+| ![Profile](docs/images/profile-page.png) | ![Check eligibility](docs/images/eligibility-check-page.png) |
 
 | My applications | Register |
 |---|---|
-| ![My applications](docs/images/my-applications.png) | ![Register](docs/images/register-page.png) |
+| ![My applications](docs/images/my-applications-page.png) | ![Register](docs/images/register-page.png) |
 
 ### Officer
 
-| Pending | Approved |
-|---|---|
-| ![Pending](docs/images/officer-pending-applications-page.png) | ![Approved](docs/images/officer-approved-applications-page.png) |
-
-| Rejected | Create loan product |
-|---|---|
-| ![Rejected](docs/images/officer-rejected-applications-page.png) | ![Create product](docs/images/loan-products-creation.png) |
+| Pending | Approved | Rejected |
+|---|---|---|
+| ![Pending](docs/images/officer-pending-applications-page.png) | ![Approved](docs/images/officer-approved-applications-page.png) | ![Rejected](docs/images/officer-rejected-applications-page.png) |
 
 ## Run it locally
 
