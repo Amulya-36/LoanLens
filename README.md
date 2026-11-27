@@ -1,5 +1,7 @@
 # LoanLens
 
+[![CI](https://github.com/Amulya-36/LoanLens/actions/workflows/ci.yml/badge.svg)](https://github.com/Amulya-36/LoanLens/actions/workflows/ci.yml)
+
 A role-based loan application system. Customers check what they can borrow
 before they apply, and loan officers review the applications.
 
