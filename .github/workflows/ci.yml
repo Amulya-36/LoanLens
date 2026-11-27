@@ -1,0 +1,26 @@
+# Runs on every push and pull request: builds the project and runs all tests
+# on a clean Linux machine, so "it works on my laptop" is proven for real.
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # Download the code from the repository
+      - uses: actions/checkout@v4
+
+      # Install Java 17 and keep Maven's downloaded libraries between runs (faster)
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+
+      # Same command you ran locally; the tests use the H2 file committed in src/test/resources
+      - name: Build and test
+        run: mvn -B clean test
