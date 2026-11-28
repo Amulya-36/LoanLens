@@ -19,6 +19,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
 
@@ -202,7 +203,23 @@ class SecurityRulesTest {
                         .content("{\"refreshToken\":\"some-refresh\"}"))
                 .andExpect(status().isNoContent());
     }
+    // The Swagger page and its JSON description must not need a login.
+    // This test only looks at SECURITY, not at Swagger itself: in this small test setup the
+    // springdoc library is not started, so an allowed request ends in 404 (nothing is there),
+    // while a blocked request would end in 401 or 403. So we check: "security let it through".
+    @ParameterizedTest(name = "swagger path {0} is not blocked by security")
+    @CsvSource({
+            "/swagger-ui/index.html",
+            "/swagger-ui.html",
+            "/v3/api-docs",
+            "/v3/api-docs/swagger-config"
+    })
+    void swaggerPathsArePublic(String url) throws Exception {
+        int statusCode = mockMvc.perform(request(HttpMethod.GET, url))
+                .andReturn().getResponse().getStatus();
 
+        assertThat(statusCode).isNotIn(401, 403);
+    }
     // =====================================================================
     //  How JwtAuthFilter treats tokens
     // =====================================================================

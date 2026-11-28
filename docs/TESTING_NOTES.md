@@ -5,10 +5,10 @@ Written so that I can re-read it months later and still understand the project.
 
 ## Two words I keep apart
 
-  The test passes** means the test's check came out as the test expected.
-  A test can *pass* even when the customer is *rejected*, because the test
-  expected the rejection. 
-  The customer passes the check** means the business rule says "eligible".
+- **The test passes** means the test's check came out as the test expected.
+  A test can pass even when the customer is rejected, because the test
+  expected the rejection.
+- **The customer passes the check** means the business rule says "eligible".
 
 A green build says nothing about whether customers are approved.
 It says the code does what each test says it should.
@@ -19,10 +19,13 @@ It says the code does what each test says it should.
 mvn -B clean test
 ```
 
-- Runs all 177 tests in about 45 seconds.
+- Runs all 181 tests in about 45 seconds.
 - Uses an in-memory H2 database, so MySQL is not needed.
 - GitHub Actions (`.github/workflows/ci.yml`) runs the same command on a
   clean machine after every push to `main`.
+
+Only `mvn -B clean test` proves the tests pass. Commands such as
+`mvn dependency:tree` also print BUILD SUCCESS, but they never run a test.
 
 ## Test configuration
 
@@ -42,7 +45,7 @@ mvn -B clean test
 | Services | `LoanApplicationServiceTest`, `AuthServiceTest`, `RefreshTokenServiceTest`, `CustomerProfileServiceTest`, `LoanProductServiceTest` | Mockito mocks the repositories |
 | Security helpers | `JwtUtilTest`, `CustomUserDetailsServiceTest` | Unit tests |
 | Controllers | five controller tests | `@WebMvcTest` + MockMvc, security switched off |
-| Security rules | `SecurityRulesTest` | Real `SecurityConfig`, checks 401 and 403 |
+| Security rules | `SecurityRulesTest` | Real `SecurityConfig`: checks 401, 403, the public endpoints and that the Swagger paths are public |
 | Error JSON | `GlobalExceptionHandlerTest` | Includes the 415 handler |
 
 ### Why controller tests switch security off
@@ -58,6 +61,15 @@ Spring Security's filter answers before the request reaches a controller,
 so `GlobalExceptionHandler` never sees it. `SecurityRulesTest` therefore
 checks only the status code for those two cases.
 
+### The Swagger paths test
+
+`swaggerPathsArePublic` sends a GET to four Swagger paths and checks that the
+status is not 401 or 403. It tests the security rule only: in this small test
+setup the Swagger library is not started, so the test cannot check that the
+page really opens. I checked that by hand in the browser at
+`/swagger-ui/index.html`. The test runs four times (one per path), which is
+why the total went from 177 to 181.
+
 ## Conventions I follow
 
 1. **Baseline data in `@BeforeEach`.** Every test starts from the same valid
@@ -70,6 +82,8 @@ checks only the status code for those two cases.
    `new BigDecimal("2.0").equals(new BigDecimal("2.00"))` is `false`.
 5. **Break the real code on purpose** once, to confirm the test notices.
    A test that stays green when the rule is broken is worthless.
+6. **Write the test first and watch it fail** when adding a rule, then make
+   the change that turns it green (done for the Swagger paths).
 
 ## Worked example: credit score by hand
 
@@ -108,14 +122,29 @@ Spring Boot 4 moved some test classes. The imports I use:
 
 Boot 3 tutorials use different packages, so copied imports will not compile.
 
+## Lesson: a dependency conflict that broke 67 tests
+
+Adding the Swagger library (springdoc) made 67 tests fail. The error was
+`ClassNotFoundException: ...ToEmptyObjectSerializer`, a missing Jackson class.
+
+- `mvn dependency:tree "-Dincludes=com.fasterxml.jackson.core"` showed
+  `jackson-databind` at 2.12.7.1 while `jackson-core` was at 2.21.5.
+- The JWT library (`jjwt-jackson`) asked for the old `jackson-databind`, and
+  Maven chose it, so the Jackson jars no longer matched.
+- Fix: pin one `jackson-databind` version in `dependencyManagement` in
+  `pom.xml`, then run `mvn -B clean test` again.
+
+How I found it: read the first and last `Caused by:` lines, then inspect the
+dependency tree instead of guessing.
+
 ## Known behaviours (not bugs)
 
 - **Duplicate-pending rule:** only a PENDING application blocks a new one for
   the same product. An APPROVED one does not.
 - **Integer division in the age rule:** `age + tenureMonths / 12` drops the
   remainder. With age 50, tenure 180 months gives 15 years, total 65, allowed.
-  181 months also gives 15 years (181 / 12 = 15), so it is allowed too. 192 months
-  gives 16 years, total 66, rejected.
+  181 months also gives 15 years (181 / 12 = 15), so it is allowed too.
+  192 months gives 16 years, total 66, rejected.
 - **UI limit bar:** the bar draws the limit at 0.5 for display only. The
   server makes the real decision.
 

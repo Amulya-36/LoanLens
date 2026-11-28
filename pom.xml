@@ -38,6 +38,13 @@
 				<type>pom</type>
 				<scope>import</scope>
 			</dependency>
+			<!-- Pin Jackson 2 databind to the same line as jackson-core 2.21.5, because
++			     jjwt-jackson asks for an old 2.12.x one and the mismatch breaks startup -->
+						<dependency>
+						<groupId>com.fasterxml.jackson.core</groupId>
+							<artifactId>jackson-databind</artifactId>
+							<version>2.21.5</version>
+						</dependency>
 		</dependencies>
 	</dependencyManagement>
 
@@ -58,7 +65,12 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc</artifactId>
 		</dependency>
-
+		<!-- Swagger UI: generates an interactive API page from the controllers -->
+			<dependency>
+					<groupId>org.springdoc</groupId>
+					<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+					<version>3.1.0</version>
+				</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-devtools</artifactId>

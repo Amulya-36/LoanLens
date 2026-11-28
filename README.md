@@ -10,7 +10,8 @@ before they apply, and loan officers review the applications.
 ## Tech stack
 
 Java 17 · Spring Boot 4.x · Spring Security + JWT · JPA/Hibernate ·
-MySQL · Maven · Bootstrap 5 (plain HTML/CSS/JS front end)
+MySQL · Maven · Swagger/OpenAPI · JUnit 5 + Mockito · GitHub Actions ·
+Bootstrap 5 (plain HTML/CSS/JS front end)
 
 ## Features
 
@@ -30,7 +31,7 @@ MySQL · Maven · Bootstrap 5 (plain HTML/CSS/JS front end)
 
 ## Security
 
-- Passwords are stored hashed, and logins return a JWT access token (15 minutes)
+- Passwords are stored hashed (BCrypt), and logins return a JWT access token (15 minutes)
 - A refresh token (7 days) that is rotated on every refresh
 - Role-based access: CUSTOMER, OFFICER; public pages and `/auth/**` need no login
 
@@ -64,22 +65,31 @@ MySQL · Maven · Bootstrap 5 (plain HTML/CSS/JS front end)
 
 ## Run the tests
 
-`./mvnw -B clean test` (177 tests, in-memory H2 database, so MySQL is not needed)
+`./mvnw -B clean test` (181 tests, in-memory H2 database, so MySQL is not needed)
+
+More detail in [docs/TESTING_NOTES.md](docs/TESTING_NOTES.md).
 
 ## Demo logins
 
-   Customer: register a new account on the front page.
-   Officer: register, then run
+- Customer: register a new account on the front page.
+- Officer: register, then run
   `UPDATE users SET role='OFFICER' WHERE username='your-username';`
-  in MySQL (database `loan_db`),then log in again. Register always creates a
+  in MySQL (database `loan_db`), then log in again. Register always creates a
   CUSTOMER on purpose, so nobody can make themselves an officer.
+
+## API documentation (Swagger UI)
+
+Start the app and open http://localhost:8080/swagger-ui/index.html.
+Log in with `POST /auth/login`, click **Authorize**, paste the `accessToken`,
+and try the other endpoints.
+
+![Swagger UI](docs/images/swagger-ui.png)
 
 ## Postman collection
 
 Import `docs/postman/LoanLens.postman_collection.json` into Postman.
-Set the collection variable `baseUrl` to `http://localhost:8080`, then run
-**Register** and **Login**, copy the `accessToken` from the login response
-into the `accessToken` variable, and try the other requests.
+Run **Register** and **Login**, copy the `accessToken` from the login response,
+and use it as a Bearer token in the Authorization tab of the other requests.
 
 ## API endpoints
 
@@ -90,7 +100,7 @@ into the `accessToken` variable, and try the other requests.
 | Loans | POST /api/loans/eligibility, /apply · GET /api/loans/my | CUSTOMER |
 | Products | GET /api/products, /api/products/{id} | logged in |
 | Products | POST /api/products | OFFICER |
-| Review | GET /officer/applications/pending · PUT /officer/applications/{id}/review | OFFICER |
+| Review | GET /officer/applications, /officer/applications/pending · PUT /officer/applications/{id}/review | OFFICER |
 
 ## License
 

@@ -33,7 +33,11 @@ public class SecurityConfig {
                         .requestMatchers("/officer/**").hasRole("OFFICER")
                         .requestMatchers("/api/customer/**", "/api/loans/**").hasRole("CUSTOMER")
                         .requestMatchers("/auth/**").permitAll()
+                        .requestMatchers("/auth/**").permitAll()
                         .requestMatchers("/error").permitAll()
+                        // Swagger UI and its JSON description are public (demo only)
+                        .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/products/**").authenticated()
 // The UI files are public; the data behind them stays protected by the rules below
                         .requestMatchers("/", "/index.html", "/customer.html", "/officer.html",
                                 "/css/**", "/js/**", "/favicon.ico").permitAll()
