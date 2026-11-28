@@ -74,6 +74,13 @@ MySQL · Maven · Bootstrap 5 (plain HTML/CSS/JS front end)
   in MySQL (database `loan_db`),then log in again. Register always creates a
   CUSTOMER on purpose, so nobody can make themselves an officer.
 
+## Postman collection
+
+Import `docs/postman/LoanLens.postman_collection.json` into Postman.
+Set the collection variable `baseUrl` to `http://localhost:8080`, then run
+**Register** and **Login**, copy the `accessToken` from the login response
+into the `accessToken` variable, and try the other requests.
+
 ## API endpoints
 
 | Area | Endpoint | Role |
