@@ -68,10 +68,11 @@ MySQL · Maven · Bootstrap 5 (plain HTML/CSS/JS front end)
 
 ## Demo logins
 
-- Customer: register a new account on the front page.
-- Officer: register, then run
+   Customer: register a new account on the front page.
+   Officer: register, then run
   `UPDATE users SET role='OFFICER' WHERE username='your-username';`
-  and log in again.
+  in MySQL (database `loan_db`),then log in again. Register always creates a
+  CUSTOMER on purpose, so nobody can make themselves an officer.
 
 ## API endpoints
 
